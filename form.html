@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Survey Form</title>
+
+    <!-- =========================
+         CSS STYLING
+    ========================== -->
+    <style>
+
+        /* Page Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0d1117;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Title */
+        #title {
+            text-align: center;
+            color: gold;
+        }
+
+        /* Description */
+        #description {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Form Container */
+        #survey-form {
+            max-width: 700px;
+            margin: auto;
+            background-color: #161b22;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        /* Inputs */
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        /* Radio & Checkbox */
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        /* Paragraph Labels */
+        p {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* Text Area */
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Submit Button */
+        #submit {
+            width: 100%;
+            padding: 12px;
+            background-color: gold;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* Hover Effect */
+        #submit:hover {
+            background-color: #ffd700;
+            transform: scale(1.02);
+            transition: 0.3s;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         PAGE TITLE
+    ========================== -->
+    <h1 id="title">Account Management Experience Survey</h1>
+
+    <!-- Description -->
+    <p id="description">
+        Help us understand your experience with our forex account management service.
+    </p>
+
+    <!-- =========================
+         SURVEY FORM
+    ========================== -->
+    <form id="survey-form">
+
+        <!-- Full Name -->
+        <label for="name" id="name-label">Full Name</label>
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter Full Name"
+            required
+        >
+
+        <!-- Email -->
+        <label for="email" id="email-label">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter Email Address"
+            required
+        >
+
+        <!-- Number -->
+        <label for="number" id="number-label">Experience Rating (1-100)</label>
+        <input
+            type="number"
+            id="number"
+            min="1"
+            max="100"
+            placeholder="Enter Number"
+        >
+
+        <!-- Dropdown -->
+        <label for="dropdown">Which option best describes you?</label>
+        <select id="dropdown">
+            <option value="">Select an option</option>
+            <option value="Pool Investor">Pool Investor</option>
+            <option value="Mentorship">Mentorship</option>
+            <option value="Management">Management</option>
+        </select>
+
+        <!-- Radio Buttons -->
+        <p>Would you recommend our platform?</p>
+
+        <label>
+            <input type="radio" name="recommend" value="yes">
+            Yes
+        </label>
+
+        <label>
+            <input type="radio" name="recommend" value="no">
+            No
+        </label>
+
+        <!-- Checkboxes -->
+        <p>What forex instruments do you trade?</p>
+
+        <label>
+            <input type="checkbox" value="gold">
+            Gold
+        </label>
+
+        <label>
+            <input type="checkbox" value="silver">
+            Silver
+        </label>
+
+        <label>
+            <input type="checkbox" value="gbpusd">
+            GBPUSD
+        </label>
+
+        <!-- Comments -->
+        <p>Additional Comments</p>
+
+        <textarea placeholder="Write your comments here..."></textarea>
+
+        <!-- Submit Button -->
+        <button id="submit" type="submit">
+            Submit
+        </button>
+
+    </form>
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+    <script>
+
+        // Get the form element
+        const form = document.getElementById("survey-form");
+
+        // Listen for submit event
+        form.addEventListener("submit", function(event) {
+
+            // Prevent page refresh
+            event.preventDefault();
+
+            // Get user information
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+
+            // Show confirmation message
+            alert(
+                `Thank you, ${name}!\n\n` +
+                `Your survey has been submitted successfully.\n\n` +
+                `Confirmation Email: ${email}`
+            );
+
+            // Clear form
+            form.reset();
+        });
+
+    </script>
+
+</body>
+</html>
